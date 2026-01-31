@@ -32,4 +32,34 @@ export class Input {
         if (this.keys.has('KeyA')) this.controls.target.x -= moveSpeed;
         if (this.keys.has('KeyD')) this.controls.target.x += moveSpeed;
     }
+    onMouseMove(event) {
+        this.mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+        this.mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+
+        this.raycaster.setFromCamera(this.mouse, this.camera.instance);
+        const hit = this.raycaster
+        .intersectObjects(this.scene.children, true)
+        .find(i => i.object.userData?.province);
+
+
+        if (this.hoveredProvince) this.hoveredProvince.hover(false);
+
+
+        if (hit) {
+        this.hoveredProvince = hit.object.userData.province;
+        this.hoveredProvince.hover(true);
+        this.ui.updateProvince(this.hoveredProvince);
+        } else {
+        this.hoveredProvince = null;
+        this.ui.clear();
+        }
+    }
+
+    onClick(event) {
+        if (!this.hoveredProvince) return;
+        if (this.selectedProvince) this.selectedProvince.deselect();
+        this.selectedProvince = this.hoveredProvince;
+        this.selectedProvince.select();
+    }
 }

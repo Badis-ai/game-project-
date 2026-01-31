@@ -18,12 +18,31 @@ export class UIManager {
         this.infoPanel.style.minWidth = '200px';
         this.infoPanel.innerHTML = 'Hover over a region';
     }
-
-    updateHoverInfo(name) {
-        if (name) {
-            this.infoPanel.innerHTML = `REGION: ${name.toUpperCase()}<br>STATUS: STABLE`;
-        } else {
-            this.infoPanel.innerHTML = 'SELECT A REGION';
+    updateHoverInfo(name, data) {
+        if (!data) {
+            this.infoPanel.innerHTML = 'Hover over a region';
+            return;
         }
+
+        this.infoPanel.innerHTML = `
+            <strong>${data.name}</strong><br>
+            Population: ${data.population.toLocaleString()}<br>
+            Economy: ${data.economy}%<br>
+            Loyalty: ${data.loyalty}%
+        `;
+    }
+    updateSelectedInfo(data) {
+    this.infoPanel.innerHTML = `
+        <strong>SELECTED: ${data.name}</strong><br>
+        Population: ${data.population.toLocaleString()}<br>
+        Economy: ${data.economy}%<br>
+        Loyalty: ${data.loyalty}%
+    `;
+    }
+
+
+
+    clear() {
+        this.infoPanel.innerHTML = 'Select a province';
     }
 }
